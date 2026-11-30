@@ -1,23 +1,23 @@
 import { useState, useEffect } from "react";
 import apiCalls from "./api";
+import Header from "./components/Header";
 
 function App() {
   const [apiRes, setApiRes] = useState(null)
 
-  useEffect(() => {
-    async function apiResponse() {
-      const response = await apiCalls()
+  // useEffect(() => {
+  //   async function apiResponse() {
+  //     const response = await apiCalls()
 
-      setApiRes(response)
-    }
+  //     setApiRes(response)
+  //   }
 
-    apiResponse()
-  }, [])
+  //   apiResponse()
+  // }, [])
 
   return (
     <main>
-      This is React!
-      {apiRes}
+      <Header />
     </main>
   )
 }
