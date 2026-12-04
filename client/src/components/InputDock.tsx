@@ -1,9 +1,12 @@
 import btnIcon from '../assets/submit-btn-icon.svg';
 
 export default function InputDock() {
+    function handleSubmit(formData: FormData) {
+        console.log(formData.get('text'))
+    }
     return(
         <form 
-            action=""
+            action={handleSubmit}
             className={`
                 bg-gray-300 w-100 shadow-2xl mt-10 mx-auto py-6
                 backdrop-blur-lg border border-white/25 rounded-2xl
@@ -13,6 +16,7 @@ export default function InputDock() {
         >
             <input 
                 type="text" 
+                name='text'
                 placeholder="Type text here... "
                 className={`
                     bg-[#F2F4F6] w-2xs font-jakarta placeholder-[#464554]/70
