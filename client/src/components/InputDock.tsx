@@ -1,8 +1,10 @@
 import btnIcon from '../assets/submit-btn-icon.svg';
 
-export default function InputDock() {
+export default function InputDock({getTxt}: {getTxt: Function}) {
+
     function handleSubmit(formData: FormData) {
-        console.log(formData.get('text'))
+        const msg = formData.get('text')
+        getTxt(msg)
     }
     return(
         <form 

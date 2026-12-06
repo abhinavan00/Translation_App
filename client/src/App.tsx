@@ -4,23 +4,51 @@ import Header from "./components/Header";
 import InputDock from "./components/InputDock";
 
 function App() {
-  const [apiRes, setApiRes] = useState(null)
+  const [messages, setMessages] = useState('')
+  const [text, setText] = useState('')
 
-  // useEffect(() => {
-  //   async function apiResponse() {
-  //     const response = await apiCalls()
+  useEffect(() => {
+      if(text) {
+        async function apiResponse() {
+          const response:string = await apiCalls(text)
+    
+          setMessages(response)
+        }
+    
+        apiResponse()
+      }
+  }, [text])
 
-  //     setApiRes(response)
-  //   }
-
-  //   apiResponse()
-  // }, [])
+  function getText(txt: string) {
+    setText(txt)
+    
+  }
 
   return (
-    <main>
+    <div>
       <Header />
-      <InputDock />
-    </main>
+      <main>
+        <section className={`border h-180 w-[80%] mx-auto mt-5 overflow-x-auto`}>
+            <div 
+              className={`
+                bg-[#E6E8EA] text-right w-[80%] ml-auto px-3 py-4 mt-2
+                rounded-b-xl rounded-tl-xl shadow-lg
+              `}
+            >
+              <p>{text}</p>
+            </div>
+            <div
+              className={`
+                bg-white w-[80%] p-4 mt-4 rounded-b-xl rounded-tr-xl
+                shadow-lg
+              `}
+            >
+              <p>{messages}</p>
+            </div>
+        </section>
+        <InputDock getTxt={getText}/>
+      </main>
+    </div>
   )
 }
 
