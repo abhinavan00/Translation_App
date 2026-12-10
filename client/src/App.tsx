@@ -3,18 +3,23 @@ import apiCalls from "./api";
 import Header from "./components/Header";
 import InputDock from "./components/InputDock";
 
+type promptObj = {
+  input: string,
+  language: string
+}
+
 function App() {
   const [messages, setMessages] = useState('')
-  const [text, setText] = useState('')
+  const [text, setText] = useState<promptObj>({input: '', language: ''})
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-      if(text) {
+      if(text.input && text.language) {
         const apiResponse = async() => {
           setIsLoading(true)
 
           try{
-            const response:string = await apiCalls(text)
+            const response:string = await apiCalls(text.input, text.language)
 
             setMessages(response)
           } catch (err) {
@@ -29,11 +34,11 @@ function App() {
       }
   }, [text])
 
-  function getText(txt: string) {
-    setText(txt)
-    
+  function getText(promptObj: {input: string, language: string}) {
+    setText(promptObj)
   }
 
+  console.log(text)
   return (
     <div>
       <Header />
@@ -41,14 +46,14 @@ function App() {
         <section className={`border h-180 w-[80%] mx-auto mt-5 overflow-x-auto`}>
             
             {
-              text ?
+              text.input ?
               <div 
                 className={`
                   bg-[#E6E8EA] font-jakarta text-right w-[80%] ml-auto p-4 mt-2
                   rounded-b-xl rounded-tl-xl shadow-lg
                 `}
               >
-                <p>{text}</p>
+                <p>{text.input}</p>
               </div> : null
             }
             {

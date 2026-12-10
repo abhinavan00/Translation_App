@@ -4,7 +4,9 @@ export default function InputDock({getTxt}: {getTxt: Function}) {
 
     function handleSubmit(formData: FormData) {
         const msg = formData.get('text')
-        getTxt(msg)
+        const language = formData.get('selectLangauge')
+        
+        getTxt({input: msg, language: language})
     }
     return(
         <form 
@@ -16,6 +18,11 @@ export default function InputDock({getTxt}: {getTxt: Function}) {
                 fixed bottom-25 left-12
             `}
         >
+            <select name="selectLangauge" id="selectLangauge">
+                <option value="spanish">Spanish</option>
+                <option value="french">French</option>
+                <option value="japanese">Japanese</option>
+            </select>
             <input 
                 type="text" 
                 name='text'
