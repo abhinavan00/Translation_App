@@ -9,6 +9,5 @@ export default async function apiCalls(text:string, language: string) {
     })
 
     const data = await res.json()
-
-    return data.message
+    return data.response
 }

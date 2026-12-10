@@ -1,7 +1,8 @@
-import express from 'express';
+import express, { response } from 'express';
 import 'dotenv/config';
 import cors from 'cors';
 import OpenAI from 'openai';
+import { error } from 'node:console';
 
 const PORT = 8001
 const app = express()
@@ -14,11 +15,19 @@ app.use(cors())
 app.post('/api/translate', async(req, res) => {
 
     const { userPrompt } = req.body
-    const response = await client.responses.create({
-        model: process.env.OPENAI_MODEL,
-        input: userPrompt
-    })
-    res.json({message: response.output_text})
+
+    try {
+        const response = await client.responses.create({
+            model: process.env.OPENAI_MODEL,
+            input: userPrompt,
+        })
+
+        return res.status(200).json({response: response.output_text})
+    } catch (error: unknown) {
+        console.log(error)
+        return res.status(500).json({response: 'Unable to get response!'})
+    } 
+
 })
 
 app.listen(PORT, () => {

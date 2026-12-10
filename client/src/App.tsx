@@ -70,7 +70,7 @@ function App() {
                     </div>
                     <div className={`h-2 w-full bg-gray-400 rounded mt-2`} />
                   </div>
-              </div> : messages? 
+              </div> : messages.length > 0 ? 
               <div
                 className={`
                   bg-white font-jakarta w-[80%] p-4 mt-4 rounded-b-xl rounded-tr-xl
@@ -83,7 +83,9 @@ function App() {
                     {text.language.charAt(0).toUpperCase() + text.language.slice(1)}
                   </p>
                 </div>
-                <p className={`text-lg font-semibold`}>{messages}</p>
+                  <p className={`text-lg font-semibold`}>
+                        {messages}
+                  </p>
               </div>: null
             }
         </section>
