@@ -38,7 +38,6 @@ function App() {
     setText(promptObj)
   }
 
-  console.log(text)
   return (
     <div>
       <Header />

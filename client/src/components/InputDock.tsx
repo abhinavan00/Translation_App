@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import btnIcon from '../assets/submit-btn-icon.svg';
 
 export default function InputDock({getTxt}: {getTxt: Function}) {
+    const [selectOption, setSelectedOption] = useState('spanish')
 
     function handleSubmit(formData: FormData) {
         const msg = formData.get('text')
@@ -8,6 +10,7 @@ export default function InputDock({getTxt}: {getTxt: Function}) {
         
         getTxt({input: msg, language: language})
     }
+
     return(
         <form 
             action={handleSubmit}
@@ -20,7 +23,11 @@ export default function InputDock({getTxt}: {getTxt: Function}) {
         >   
             <div className={`mx-5 mb-3 flex justify-between`}>
                 <p className={`font-jakarta`}>Translate to:</p>
-                <select name="selectLangauge" id="selectLangauge" 
+                <select 
+                    name="selectLangauge" 
+                    id="selectLangauge" 
+                    value={selectOption}
+                    onChange={(e) => setSelectedOption(e.target.value)}
                     className={`text-[#2A14B4] font-jakarta font-semibold`}
                 >
                     <option value="spanish">Spanish</option>
