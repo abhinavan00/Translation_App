@@ -6,7 +6,8 @@ import InputDock from "./components/InputDock";
 type Message = {
   id: string,
   role: 'user' | 'assistant',
-  content: string
+  content: string,
+  language: string
 }
 
 type UserInput = {
@@ -28,11 +29,16 @@ function App() {
       const chat = async () => {
         if(!userInput.input || isLoading) return
 
-        const userMsg: Message = {id: crypto.randomUUID(), role: 'user', content: userInput.input}
+        const userMsg: Message = {
+          id: crypto.randomUUID(), 
+          role: 'user', 
+          content: userInput.input,
+          language: 'English(US)'
+        }
         const aiMsgId = crypto.randomUUID()
         const updatedMessage: Message[] = [...messages, userMsg]
 
-        setMessages([...updatedMessage, {id: aiMsgId, role: 'assistant', content: ''}])
+        setMessages([...updatedMessage, {id: aiMsgId, role: 'assistant', content: '', language: userInput.language}])
         setIsLoading(true)
 
         try {
@@ -82,6 +88,7 @@ function App() {
                   if(!msg.content) {
                     return (
                       <div 
+                        key={msg.id}
                         className={`bg-white font-jakarta w-[80%] p-4 mt-4 rounded-b-xl rounded-tr-xl
                             shadow-lg`}
                       >
@@ -108,7 +115,7 @@ function App() {
                           <div className={`mb-3 flex items-center gap-2`}>
                             <div className={`w-2 h-2 rounded-full bg-teal-800`}></div>
                             <p className={`text-teal-800 font-semibold text-xs`}>
-                              {userInput.language.charAt(0).toUpperCase() + userInput.language.slice(1)}
+                              {msg.language.charAt(0).toUpperCase() + msg.language.slice(1)}
                             </p>
                           </div>
                           <p className={`text-lg font-semibold`}>
