@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import btnIcon from '../assets/submit-btn-icon.svg';
 
-export default function InputDock({getTxt}: {getTxt: Function}) {
+export default function InputDock({sendMessage}:{
+    sendMessage: Function
+}) {
     const [selectOption, setSelectedOption] = useState('spanish')
 
     function handleSubmit(formData: FormData) {
         const msg = formData.get('text')
         const language = formData.get('selectLangauge')
         
-        getTxt({input: msg, language: language})
+        sendMessage({input: msg, language: language})
     }
 
     return(

@@ -23,7 +23,7 @@ app.post('/api/translate', async(req, res) => {
         })
 
         return res.status(200).json({response: response.output_text})
-    } catch (error: unknown) {
+    } catch (error) {
         console.log(error)
         return res.status(500).json({response: 'Unable to get response!'})
     } 
