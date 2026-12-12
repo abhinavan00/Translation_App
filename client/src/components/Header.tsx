@@ -6,6 +6,7 @@ export default function Header() {
             className={`
                 bg-[#F7F9FB]/80 backdrop-blur-2xl drop-shadow-2xl border-b border-gray-200
                 pl-6 py-4 flex gap-3 items-center
+                w-full fixed 
             `}
         >
             <img 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import btnIcon from '../assets/submit-btn-icon.svg';
 
 export default function InputDock({sendMessage}:{
-    sendMessage: Function
+    sendMessage: Function,
 }) {
     const [selectOption, setSelectedOption] = useState('spanish')
 

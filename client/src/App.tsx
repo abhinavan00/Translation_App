@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import apiCalls from "./api";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import InputDock from "./components/InputDock";
 
 type Message = {
@@ -20,7 +21,7 @@ function App() {
   const [userInput, setUserInput] = useState<UserInput>({input: '', language: ''})
   const [isLoading, setIsLoading] = useState(false)
   const messageRef = useRef<HTMLDivElement>(null)
-
+  
   useEffect(() => {
     messageRef.current?.scrollIntoView({behavior: 'smooth'})
   }, [messages])
@@ -68,7 +69,7 @@ function App() {
     <div>
       <Header />
       <main>
-        <section className={`h-130 w-[80%] mx-auto mt-5 overflow-x-auto`}>
+        <section className={`h-full w-full px-10 pb-68 pt-22 mx-auto overflow-y-auto`}>
             {
               messages.map(msg => {
                 if(msg.role === 'user') {
@@ -109,7 +110,7 @@ function App() {
                           ref={messageRef}
                           className={`
                             bg-white font-jakarta w-[80%] p-4 mt-4 rounded-b-xl rounded-tr-xl
-                            shadow-lg
+                            shadow-lg 
                           `}
                         >
                           <div className={`mb-3 flex items-center gap-2`}>
@@ -129,6 +130,7 @@ function App() {
             }
         </section>
         <InputDock sendMessage={sendMessage} />
+        <Footer />
       </main>
     </div>
   )
