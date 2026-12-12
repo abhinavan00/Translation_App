@@ -131,7 +131,7 @@ function App() {
               })
             }
         </section>
-        <InputDock sendMessage={sendMessage} isLoading={isLoading} input={userInput.input} />
+        <InputDock sendMessage={sendMessage} isLoading={isLoading} />
         <Footer />
       </main>
     </div>
