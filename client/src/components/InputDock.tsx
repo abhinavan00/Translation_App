@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import btnIcon from '../assets/submit-btn-icon.svg';
 
-export default function InputDock({sendMessage}:{
+export default function InputDock({sendMessage, isLoading, input}:{
     sendMessage: Function,
+    isLoading: boolean,
+    input: string
 }) {
     const [selectOption, setSelectedOption] = useState('spanish')
 
@@ -42,20 +44,23 @@ export default function InputDock({sendMessage}:{
                     type="text" 
                     name='text'
                     placeholder="Type text here... "
+                    disabled={isLoading}
                     className={`
                         bg-[#464554]/10 w-75 font-jakarta placeholder-[#464554]/70
                         py-2.5 pl-3 rounded-xl
                     `}
                 />  
-                <button type="submit" >
-                    <img 
-                        src={btnIcon} 
-                        alt="button icon" 
-                        className={`bg-indigo-700 p-4.5 rounded-[50%] cursor-pointer 
-                            hover:scale-115 transition-transform duration-700
-                            drop-shadow-lg drop-shadow-indigo-200
-                        `}
-                    />
+                <button 
+                    type="submit"
+                    className={`
+                        bg-indigo-700 p-4.5 rounded-[50%] 
+                        hover:scale-115 transition-transform duration-700
+                        drop-shadow-lg drop-shadow-indigo-200
+                        ${isLoading ? 'cursor-not-allowed' : 'cursor-pointer'}    
+                    `} 
+                    disabled={isLoading}
+                >
+                    <img src={btnIcon} alt="button icon" />
                 </button>
             </div>
         </form>

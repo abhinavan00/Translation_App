@@ -28,7 +28,7 @@ function App() {
 
   useEffect(() => {
       const chat = async () => {
-        if(!userInput.input || isLoading) return
+        if(!userInput.input.trim() || isLoading) return
 
         const userMsg: Message = {
           id: crypto.randomUUID(), 
@@ -43,7 +43,7 @@ function App() {
         setIsLoading(true)
 
         try {
-          const aiResponse = await apiCalls(userInput.input, userInput.language)
+          const aiResponse = await apiCalls(userInput.input.trim(), userInput.language)
           
           setMessages(prev => {
             return prev.map(msg => {
@@ -62,9 +62,11 @@ function App() {
   }, [userInput])
 
   const sendMessage = (input: UserInput) => {
-     setUserInput(input)
+    if(!input.input.trim()) return
+    setUserInput(input)
   } 
 
+  console.log(userInput)
   return (
     <div>
       <Header />
@@ -129,7 +131,7 @@ function App() {
               })
             }
         </section>
-        <InputDock sendMessage={sendMessage} />
+        <InputDock sendMessage={sendMessage} isLoading={isLoading} input={userInput.input} />
         <Footer />
       </main>
     </div>
